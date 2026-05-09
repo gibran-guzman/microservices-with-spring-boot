@@ -1,0 +1,17 @@
+plugins {
+    id 'base'
+}
+
+allprojects {
+    group = 'com.unibe'
+    version = '0.0.1-SNAPSHOT'
+    repositories {
+        mavenCentral()
+    }
+}
+
+subprojects {
+    tasks.withType(Test).configureEach {
+        useJUnitPlatform()
+    }
+}

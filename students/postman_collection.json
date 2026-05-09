@@ -1,0 +1,301 @@
+        {
+        "info": {
+            "_postman_id": "students-api-collection",
+            "name": "Students API",
+            "description": "Collection for testing Students Microservice REST API endpoints",
+            "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+        },
+        "item": [
+            {
+            "name": "1. GET All Students",
+            "request": {
+                "method": "GET",
+                "header": [
+                {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                }
+                ],
+                "url": {
+                "raw": "http://localhost:8080/api/v1/students?page=0&size=20",
+                "protocol": "http",
+                "host": [
+                    "localhost"
+                ],
+                "port": "8080",
+                "path": [
+                    "api",
+                    "v1",
+                    "students"
+                ],
+                "query": [
+                    {
+                    "key": "page",
+                    "value": "0"
+                    },
+                    {
+                    "key": "size",
+                    "value": "20"
+                    }
+                ]
+                },
+                "description": "Retrieve all students with pagination"
+            },
+            "response": []
+            },
+            {
+            "name": "2. POST Create Student",
+            "request": {
+                "method": "POST",
+                "header": [
+                {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                }
+                ],
+                "body": {
+                "mode": "raw",
+                "raw": "{\n  \"firstName\": \"Juan\",\n  \"lastName\": \"García\",\n  \"email\": \"juan.garcia@example.com\",\n  \"age\": 22,\n  \"course\": \"Computer Science\"\n}"
+                },
+                "url": {
+                "raw": "http://localhost:8080/api/v1/students",
+                "protocol": "http",
+                "host": [
+                    "localhost"
+                ],
+                "port": "8080",
+                "path": [
+                    "api",
+                    "v1",
+                    "students"
+                ]
+                },
+                "description": "Create a new student (returns 201 Created)"
+            },
+            "response": []
+            },
+            {
+            "name": "3. GET Student by ID",
+            "request": {
+                "method": "GET",
+                "header": [
+                {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                }
+                ],
+                "url": {
+                "raw": "http://localhost:8080/api/v1/students/{{student_id}}",
+                "protocol": "http",
+                "host": [
+                    "localhost"
+                ],
+                "port": "8080",
+                "path": [
+                    "api",
+                    "v1",
+                    "students",
+                    "{{student_id}}"
+                ]
+                },
+                "description": "Retrieve a specific student by UUID. Replace {{student_id}} with actual student ID"
+            },
+            "response": []
+            },
+            {
+            "name": "4. GET Search Students by Name",
+            "request": {
+                "method": "GET",
+                "header": [
+                {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                }
+                ],
+                "url": {
+                "raw": "http://localhost:8080/api/v1/students/search?name=Juan&page=0&size=20",
+                "protocol": "http",
+                "host": [
+                    "localhost"
+                ],
+                "port": "8080",
+                "path": [
+                    "api",
+                    "v1",
+                    "students",
+                    "search"
+                ],
+                "query": [
+                    {
+                    "key": "name",
+                    "value": "Juan"
+                    },
+                    {
+                    "key": "page",
+                    "value": "0"
+                    },
+                    {
+                    "key": "size",
+                    "value": "20"
+                    }
+                ]
+                },
+                "description": "Search students by name (case insensitive, partial match allowed)"
+            },
+            "response": []
+            },
+            {
+            "name": "5. GET Search Students by Email",
+            "request": {
+                "method": "GET",
+                "header": [
+                {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                }
+                ],
+                "url": {
+                "raw": "http://localhost:8080/api/v1/students/search?email=juan.garcia@example.com&page=0&size=20",
+                "protocol": "http",
+                "host": [
+                    "localhost"
+                ],
+                "port": "8080",
+                "path": [
+                    "api",
+                    "v1",
+                    "students",
+                    "search"
+                ],
+                "query": [
+                    {
+                    "key": "email",
+                    "value": "juan.garcia@example.com"
+                    },
+                    {
+                    "key": "page",
+                    "value": "0"
+                    },
+                    {
+                    "key": "size",
+                    "value": "20"
+                    }
+                ]
+                },
+                "description": "Search students by email (case insensitive)"
+            },
+            "response": []
+            },
+            {
+            "name": "6. PUT Update Student (Full)",
+            "request": {
+                "method": "PUT",
+                "header": [
+                {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                }
+                ],
+                "body": {
+                "mode": "raw",
+                "raw": "{\n  \"firstName\": \"Juan Carlos\",\n  \"lastName\": \"García Gómez\",\n  \"email\": \"juancarlos.garcia@example.com\",\n  \"age\": 23,\n  \"course\": \"Software Engineering\"\n}"
+                },
+                "url": {
+                "raw": "http://localhost:8080/api/v1/students/{{student_id}}",
+                "protocol": "http",
+                "host": [
+                    "localhost"
+                ],
+                "port": "8080",
+                "path": [
+                    "api",
+                    "v1",
+                    "students",
+                    "{{student_id}}"
+                ]
+                },
+                "description": "Update entire student record (all fields required). Replace {{student_id}} with actual student ID"
+            },
+            "response": []
+            },
+            {
+            "name": "7. PATCH Update Student (Partial)",
+            "request": {
+                "method": "PATCH",
+                "header": [
+                {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                }
+                ],
+                "body": {
+                "mode": "raw",
+                "raw": "{\n  \"age\": 24,\n  \"course\": \"Advanced Software Engineering\"\n}"
+                },
+                "url": {
+                "raw": "http://localhost:8080/api/v1/students/{{student_id}}",
+                "protocol": "http",
+                "host": [
+                    "localhost"
+                ],
+                "port": "8080",
+                "path": [
+                    "api",
+                    "v1",
+                    "students",
+                    "{{student_id}}"
+                ]
+                },
+                "description": "Partially update student (only fields provided are updated). Replace {{student_id}} with actual student ID"
+            },
+            "response": []
+            },
+            {
+            "name": "8. DELETE Student",
+            "request": {
+                "method": "DELETE",
+                "header": [
+                {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                }
+                ],
+                "url": {
+                "raw": "http://localhost:8080/api/v1/students/{{student_id}}",
+                "protocol": "http",
+                "host": [
+                    "localhost"
+                ],
+                "port": "8080",
+                "path": [
+                    "api",
+                    "v1",
+                    "students",
+                    "{{student_id}}"
+                ]
+                },
+                "description": "Delete a student (returns 204 No Content). Replace {{student_id}} with actual student ID"
+            },
+            "response": []
+            }
+        ],
+        "variable": [
+            {
+            "key": "student_id",
+            "value": "6c82eb77-5e76-4554-9c24-0f6fcd0f0386",
+            "type": "string",
+            "description": "UUID of the student to test. Replace with actual student ID from Create/Get endpoints"
+            }
+        ],
+        "event": [
+            {
+            "listen": "prerequest",
+            "script": {
+                "type": "text/javascript",
+                "exec": [
+                "// Store the student ID from the response to use in subsequent requests"
+                ]
+            }
+            }
+        ]
+        }
