@@ -1,5 +1,6 @@
 # Compiled class file
 *.class
+*.iml
 
 # Log file
 *.log
@@ -22,3 +23,17 @@
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 replay_pid*
+
+#Instructions and rules - IA
+.antigravity/
+.github/
+
+#IDEs
+.idea/
+.vscode/
+
+#Dependencies and caches
+.gradle/
+build/
+out/
+
